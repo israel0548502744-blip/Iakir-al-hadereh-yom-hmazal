@@ -17,9 +17,9 @@ function doPost(e) {
     lock.waitLock(10000);
     const sheet = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
     const row = sheet.getLastRow() + 1;
-    const date = Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm');
-    sheet.getRange(row, 1, 1, 4).setNumberFormat('@')
-      .setValues([[name, phone, DEFAULT_STATUS, date]]);
+    sheet.getRange(row, 1, 1, 2).setNumberFormat('@');
+    sheet.getRange(row, 4).setNumberFormat('dd/MM/yyyy');
+    sheet.getRange(row, 1, 1, 4).setValues([[name, phone, DEFAULT_STATUS, new Date()]]);
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
